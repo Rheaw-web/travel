@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>魔法學院・段考複習檢核表</title>
+<style>
+:root{--bg:#fff3d6;--ink:#2b1d3a;--card:#fffdf5;--muted:#6b5a7e;--gold:#f5b82e;--track:#eadfc4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1730;--ink:#f6eedb;--card:#2a2145;--muted:#b9a9d4;--track:#3b3160}}
+:root[data-theme="dark"]{--bg:#1d1730;--ink:#f6eedb;--card:#2a2145;--muted:#b9a9d4;--track:#3b3160}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2","Nunito","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.5;
+background-image:radial-gradient(var(--track) 2px,transparent 2px);background-size:26px 26px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;position:relative;padding:8px 0 18px}
+.stars{font-size:22px;letter-spacing:8px}
+h1{font-size:clamp(26px,6vw,40px);margin:4px 0;font-weight:900;text-shadow:3px 3px 0 var(--gold)}
+.sub{color:var(--muted);font-weight:700;margin:0}
+.total{background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:14px 16px;margin:14px 0 22px}
+.total b{font-size:18px}
+.bar{height:18px;background:var(--track);border:3px solid var(--ink);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--c,var(--gold));transition:width .35s}
+.msg{margin-top:8px;font-weight:800}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.card h2{margin:0;padding:12px 14px;background:var(--c);color:#2b1d3a;border-bottom:3px solid var(--ink);font-size:20px;display:flex;align-items:center;gap:10px}
+.card h2 small{font-size:13px;font-weight:700;opacity:.8;display:block}
+.emo{font-size:30px;background:#fffdf5;border:3px solid var(--ink);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;flex:none}
+.badge{margin-left:auto;font-size:26px;transform:scale(0);transition:transform .3s}
+.done .badge{transform:scale(1) rotate(-8deg)}
+.body{padding:12px 14px 16px}
+.count{font-weight:800;font-size:14px;color:var(--muted)}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li label{display:flex;gap:10px;align-items:flex-start;padding:8px 8px;border-radius:12px;cursor:pointer;font-weight:700}
+li label:hover{background:var(--track)}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border:3px solid var(--ink);border-radius:8px;background:var(--card);margin:0;display:grid;place-items:center;cursor:pointer}
+input[type=checkbox]:checked{background:var(--c)}
+input[type=checkbox]:checked::after{content:"✦";font-size:15px;color:#2b1d3a;line-height:1}
+input:checked+span{text-decoration:line-through;text-decoration-thickness:2px;opacity:.55}
+.tools{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+button{font:inherit;font-weight:900;color:#2b1d3a;background:var(--gold);border:3px solid var(--ink);border-radius:99px;padding:8px 20px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.tip{text-align:center;color:var(--muted);font-size:14px;font-weight:700;margin-top:16px}
+@media print{body{background:#fff;background-image:none}.tools,.tip{display:none}.card,.total{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="stars">✦ 🪄 ✦ 🦉 ✦ ⚡ ✦</div>
+<h1>魔法學院・段考複習檢核表</h1>
+<p class="sub">國・英・數・社・自　五大魔法課程，一科一科收服它！</p>
+</header>
+
+<div class="total">
+<b>🏰 總進度：<span id="tp">0%</span></b>
+<div class="bar"><i id="tb"></i></div>
+<div class="msg" id="tm"></div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="tools">
+<button id="print">🖨️ 列印檢核表</button>
+<button id="reset">🧹 全部重來</button>
+</div>
+<p class="tip">打勾會自動記住進度（只存在這台裝置的瀏覽器）</p>
+</div>
+
+<script>
+const SUBJECTS=[
+{id:"zh",name:"國文",cls:"古文咒語學",emo:"📜",c:"#ff8a8a",items:["課文內容與課文注釋熟讀","作者、文體與國學常識整理","字音字形、成語與修辭","文意理解與重點段落摘要","閱讀測驗練習 2 篇以上","作文架構與好句素材","習作、講義錯題訂正"]},
+{id:"en",name:"英文",cls:"魔法單字課",emo:"🦉",c:"#ffd34e",items:["單字拼寫與詞性默寫","片語與常用句型整理","文法重點與例句","課文閱讀與翻譯","對話與聽力練習","閱讀測驗練習","習作、講義錯題訂正"]},
+{id:"ma",name:"數學",cls:"魔法方程式",emo:"🪄",c:"#7fd6ff",items:["公式、定理整理成一頁","課本例題重新計算","習作與講義錯題重算","基本題型各練 3 題","應用題與圖形題練習","檢查計算與單位粗心","歷屆或模擬試題計時練習"]},
+{id:"so",name:"社會",cls:"魔法歷史與地理",emo:"🗺️",c:"#a8e68a",items:["歷史時間軸與重要事件","地理圖表與地圖判讀","公民概念與關鍵字彙整","課本圖表與統計圖解讀","習作與講義錯題訂正","重點名詞自我測驗","模擬試題練習"]},
+{id:"sc",name:"自然",cls:"魔藥實驗室",emo:"🧪",c:"#c9a5ff",items:["重要名詞與定義背誦","實驗步驟、現象與結果","公式、單位與符號","圖表與數據判讀","概念圖整理","習作與講義錯題訂正","綜合題與實驗題練習"]}
+];
+const KEY="exam-checklist-v1";
+let st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){st={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const grid=document.getElementById("grid");
+function render(){
+grid.innerHTML=SUBJECTS.map(s=>`<section class="card" id="c-${s.id}" style="--c:${s.c}">
+<h2><span class="emo">${s.emo}</span><span>${s.name}<small>${s.cls}</small></span><span class="badge">🏅</span></h2>
+<div class="body"><div class="count"></div><div class="bar"><i></i></div>
+<ul>${s.items.map((t,i)=>`<li><label><input type="checkbox" data-k="${s.id}-${i}" ${st[s.id+"-"+i]?"checked":""}><span>${t}</span></label></li>`).join("")}</ul></div></section>`).join("");
+update();
+}
+function update(){
+let done=0,all=0;
+SUBJECTS.forEach(s=>{
+const n=s.items.filter((_,i)=>st[s.id+"-"+i]).length;
+done+=n;all+=s.items.length;
+const el=document.getElementById("c-"+s.id);
+el.classList.toggle("done",n===s.items.length);
+el.querySelector(".count").textContent=`已完成 ${n} / ${s.items.length}`;
+el.querySelector(".bar i").style.width=(n/s.items.length*100)+"%";
+});
+const p=Math.round(done/all*100);
+document.getElementById("tp").textContent=p+"%（"+done+" / "+all+"）";
+document.getElementById("tb").style.width=p+"%";
+document.getElementById("tm").textContent=p===100?"🎉 全部完成！帶著魔杖自信進考場吧！":p>=60?"⚡ 咒語快施成了，再加把勁！":p>=20?"🪄 魔法修煉中，繼續保持！":"✨ 打開魔法書，從最有把握的科目開始吧！";
+}
+grid.addEventListener("change",e=>{
+const k=e.target.dataset.k;if(!k)return;
+if(e.target.checked)st[k]=1;else delete st[k];
+save();update();
+});
+document.getElementById("reset").onclick=()=>{if(confirm("確定要清除所有打勾紀錄嗎？")){st={};save();render()}};
+document.getElementById("print").onclick=()=>window.print();
+render();
+</script>
+</body>
+</html>
