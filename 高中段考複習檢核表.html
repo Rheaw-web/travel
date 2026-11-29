@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>段考複習檢核表</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#FFF4D6; --paper:#FFFDF5; --ink:#1E1B2E; --muted:#5E5873;
+  --red:#FF5A4F; --blue:#3D7BFF; --yellow:#FFC93C; --mint:#34C9A0; --pink:#FF8FB1;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;color:var(--ink);background-color:var(--bg);
+  background-image:radial-gradient(rgba(30,27,46,.13) 1.2px,transparent 1.4px);
+  background-size:14px 14px;
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-weight:500;line-height:1.5;
+}
+.wrap{max-width:480px;margin:0 auto;padding:20px 16px 48px}
+header{position:relative;background:var(--yellow);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:18px 16px 16px;margin-bottom:22px}
+h1{font-family:"Bowlby One","Noto Sans TC",sans-serif;font-weight:900;font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:.5px;-webkit-text-stroke:0}
+.sub{margin:0;font-size:14px;font-weight:700}
+.sticker{position:absolute;top:-14px;right:12px;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:900;font-size:13px;transform:rotate(6deg);box-shadow:3px 3px 0 var(--ink)}
+.rule{margin-top:12px;background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:700}
+.rule b{background:var(--pink);padding:0 4px;border-radius:4px}
+.prog{margin-top:12px}
+.prog-top{display:flex;justify-content:space-between;font-weight:900;font-size:14px;margin-bottom:4px}
+.bar{height:20px;border:3px solid var(--ink);border-radius:999px;background:var(--paper);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:repeating-linear-gradient(135deg,var(--mint) 0 10px,#2BB58D 10px 20px);border-right:3px solid var(--ink);transition:width .3s}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);margin-bottom:22px;overflow:hidden}
+.card.done{box-shadow:6px 6px 0 var(--mint)}
+.head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:3px solid var(--ink);background:var(--c)}
+.ico{width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:22px;flex:none}
+.name{font-size:22px;font-weight:900;line-height:1.1}
+.tag{margin-left:auto;font-size:12px;font-weight:900;border:3px solid var(--ink);border-radius:999px;padding:2px 10px;background:var(--paper);white-space:nowrap}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 12px 4px}
+.sc{border:3px solid var(--ink);border-radius:12px;padding:6px 4px;text-align:center;background:#fff}
+.sc small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.sc strong{font-family:"Bowlby One","Noto Sans TC",sans-serif;font-size:26px;line-height:1.2;font-weight:400}
+.sc.t{background:var(--yellow)}
+.sc.t small{color:var(--ink)}
+.track{position:relative;margin:12px 14px 6px;height:16px;border:3px solid var(--ink);border-radius:999px;background:#fff}
+.track .p{position:absolute;left:0;top:0;bottom:0;background:var(--c);border-right:3px solid var(--ink);border-radius:999px 0 0 999px}
+.track .g{position:absolute;top:-9px;width:0;height:30px;border-left:3px dashed var(--red)}
+.track .z{position:absolute;top:-9px;left:60%;height:30px;border-left:3px solid var(--ink)}
+.legend{display:flex;justify-content:space-between;margin:0 14px 6px;font-size:12px;font-weight:700;color:var(--muted)}
+ul{list-style:none;margin:0;padding:6px 12px 12px}
+li label{display:flex;align-items:center;gap:12px;padding:10px 4px;min-height:48px;border-top:2px dashed rgba(30,27,46,.25);cursor:pointer;font-size:16px}
+li:first-child label{border-top:0}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;margin:0;border:3px solid var(--ink);border-radius:8px;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+input[type=checkbox]:checked{background:var(--mint)}
+input[type=checkbox]:checked::after{content:"";width:6px;height:13px;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg) translate(-1px,-1px)}
+input[type=checkbox]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input:checked+span{text-decoration:line-through;text-decoration-thickness:3px;color:var(--muted)}
+.note{margin:0 12px 12px;padding:8px 10px;border:3px solid var(--ink);border-radius:12px;background:var(--pink);font-size:13px;font-weight:700}
+footer{display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13px;font-weight:700}
+button{font:inherit;font-weight:900;border:3px solid var(--ink);border-radius:12px;background:var(--paper);padding:10px 16px;min-height:44px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+button:active{transform:translate(3px,3px);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="sticker">衝刺！</span>
+    <h1>段考複習<br>檢核表</h1>
+    <p class="sub">8 科一次看清楚，一格一格打勾</p>
+    <div class="rule">及格線 <b>60 分</b>｜兩次平均 ≥ 60，總分要 ≥ 120，最低目標 = 120 − 前次分數。國文、歷史、公民用<b>自訂目標</b></div>
+    <div class="prog">
+      <div class="prog-top"><span>總進度</span><span id="pt">0 / 0</span></div>
+      <div class="bar"><i id="pb"></i></div>
+    </div>
+  </header>
+  <main id="list"></main>
+  <footer><span>勾選進度會記在這支手機上</span><button id="reset" type="button">全部重來</button></footer>
+</div>
+<script>
+var PASS=60;
+var subjects=[
+ {n:"國文",e:"📖",c:"#FF8FB1",s:61,g:65,t:["整理課文大意與注釋","文言文翻譯與虛詞","修辭、成語與國學常識","訂正上次錯題"]},
+ {n:"英文",e:"🔤",c:"#3D7BFF",s:43,t:["背單字與片語","文法句型整理","閱讀測驗練習 2 篇","課文重點與翻譯","訂正上次錯題"]},
+ {n:"數學",e:"📐",c:"#FF5A4F",s:23,t:["整理公式與定理","重做課本例題","重做習作與講義","計算題限時練習","訂正上次錯題"]},
+ {n:"歷史",e:"🏛️",c:"#FFC93C",s:67,g:70,t:["畫時間軸","整理事件因果","看課本圖表與史料","題庫練習"]},
+ {n:"地理",e:"🌏",c:"#34C9A0",s:42,t:["地圖與位置熟記","圖表判讀練習","區域特色整理","題庫練習","訂正上次錯題"]},
+ {n:"公民",e:"⚖️",c:"#B79CFF",s:64,g:70,t:["重要名詞釋義","制度與概念比較表","時事連結","題庫練習"]},
+ {n:"物理",e:"⚡",c:"#FF9A3C",s:48,t:["公式與單位整理","重做課本例題","觀念圖整理","題庫練習","訂正上次錯題"]},
+ {n:"生物",e:"🧬",c:"#7ED957",s:41,t:["名詞與構造功能","圖解練習（畫一畫）","實驗與觀念整理","題庫練習","訂正上次錯題"]}
+];
+var KEY="exam-checklist-v1",state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){state={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function tier(g){
+  if(g>50)return["極限挑戰"];
+  if(g>=25)return["大衝刺"];
+  if(g>=10)return["要衝刺"];
+  if(g>0)return["小進步"];
+  return["穩穩拿"];
+}
+var list=document.getElementById("list"),total=0;
+subjects.forEach(function(s,i){
+  var t=s.g||Math.max(0,PASS*2-s.s),gap=t-s.s,tr=tier(gap);
+  total+=s.t.length;
+  var card=document.createElement("section");
+  card.className="card";card.id="c"+i;card.style.setProperty("--c",s.c);
+  var h='<div class="head"><div class="ico">'+s.e+'</div><div class="name">'+s.n+'</div><div class="tag">'+tr[0]+'</div></div>'+
+   '<div class="scores"><div class="sc"><small>前次</small><strong>'+s.s+'</strong></div>'+
+   '<div class="sc t"><small>'+(s.g?"自訂目標":"本次目標")+'</small><strong>'+t+'</strong></div>'+
+   '<div class="sc"><small>要進步</small><strong>'+(gap>0?"+"+gap:gap)+'</strong></div></div>'+
+   '<div class="track"><div class="p" style="width:'+s.s+'%"></div><div class="z" title="及格線"></div><div class="g" style="left:calc('+t+'% - 2px)"></div></div>'+
+   '<div class="legend"><span>0</span><span>實線 = 及格 60</span><span>虛線 = 目標 '+t+'</span></div><ul>';
+  s.t.forEach(function(x,j){
+    var id=i+"-"+j;
+    h+='<li><label><input type="checkbox" data-id="'+id+'"'+(state[id]?" checked":"")+'><span>'+x+'</span></label></li>';
+  });
+  h+='</ul>';
+  if(t>=90)h+='<div class="note">這科目標很高，萬一拿不到，其他科多拿幾分可以補回平均，總分才是重點。</div>';
+  card.innerHTML=h;list.appendChild(card);
+});
+function refresh(){
+  var done=0;
+  subjects.forEach(function(s,i){
+    var n=0;s.t.forEach(function(x,j){if(state[i+"-"+j])n++});
+    done+=n;
+    document.getElementById("c"+i).classList.toggle("done",n===s.t.length);
+  });
+  document.getElementById("pt").textContent=done+" / "+total;
+  document.getElementById("pb").style.width=(total?done/total*100:0)+"%";
+}
+list.addEventListener("change",function(e){
+  var id=e.target.getAttribute("data-id");
+  if(id){if(e.target.checked)state[id]=1;else delete state[id];save();refresh()}
+});
+document.getElementById("reset").addEventListener("click",function(){
+  state={};save();
+  Array.prototype.forEach.call(document.querySelectorAll("input[type=checkbox]"),function(c){c.checked=false});
+  refresh();
+});
+refresh();
+</script>
+</body>
+</html>
