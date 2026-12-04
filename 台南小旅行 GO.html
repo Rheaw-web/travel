@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>台南小旅行 12/6–12/7</title>
+<title>台南小旅行</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@ h2{font-size:22px;margin:0 0 12px;display:inline-block;background:var(--yellow);
 .hero svg{display:block;width:100%;height:auto}
 .hero .txt{background:var(--paper);border-top:3px solid var(--ink);padding:14px 12px 18px}
 .hero h1{margin:0;font-size:32px;letter-spacing:2px}
-.hero p{margin:2px 0 12px;font-size:15px}
+.hero p{margin:2px 0 0;font-size:15px}
 .cd{display:flex;gap:8px;justify-content:center}
 .cd div{border:3px solid var(--ink);border-radius:18px;padding:2px 0;width:72px;background:var(--coral)}
 .cd div:nth-child(2){background:var(--yellow)}.cd div:nth-child(3){background:var(--green)}.cd div:nth-child(4){background:var(--blue)}
@@ -154,16 +154,15 @@ footer{text-align:center;margin-top:32px;font-size:14px}
 </svg>
 <div class="txt">
 <h1>台南小旅行</h1>
-<p>12/6（日）– 12/7（一）・聖誕市集 × 千燈祭</p>
-<div class="cd" id="cd" aria-live="off"></div>
+<p>聖誕市集 × 千燈祭</p>
 </div>
 </div>
 
 <section id="go">
 <h2>交通</h2>
 <div class="card go">
-<div class="leg"><div class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"><rect x="5" y="4" width="20" height="18" rx="6" fill="#FFFCF6"/><path d="M5 15h20M10 26l3-4M20 26l-3-4"/></svg></div><div><small>去程・12/6（日）</small><strong>11:35 台南火車站會合</strong><small>各自前往，在火車站集合</small></div></div>
-<div class="leg back"><div class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"><rect x="5" y="4" width="20" height="18" rx="6" fill="#FFFCF6"/><path d="M5 15h20M10 26l3-4M20 26l-3-4"/></svg></div><div><small>回程・12/7（一）</small><strong>16:00 台南火車站</strong><small>結束旅程，平安回家</small></div></div>
+<div class="leg"><div class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"><rect x="5" y="4" width="20" height="18" rx="6" fill="#FFFCF6"/><path d="M5 15h20M10 26l3-4M20 26l-3-4"/></svg></div><div><small>去程・Day 1</small><strong>11:35 台南火車站會合</strong><small>各自前往，在火車站集合</small></div></div>
+<div class="leg back"><div class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"><rect x="5" y="4" width="20" height="18" rx="6" fill="#FFFCF6"/><path d="M5 15h20M10 26l3-4M20 26l-3-4"/></svg></div><div><small>回程・Day 2</small><strong>16:00 台南火車站</strong><small>結束旅程，平安回家</small></div></div>
 </div>
 <div class="card trn" style="margin-top:14px"><h3>火車時刻</h3>
 <div class="tr"><span class="tag bike">去程</span><b>08:08 – 11:32</b></div>
@@ -173,8 +172,8 @@ footer{text-align:center;margin-top:32px;font-size:14px}
 <section id="plan">
 <h2>每日行程</h2>
 <div class="tabs" role="tablist">
-<button role="tab" id="tab0" aria-selected="true" aria-controls="p0"><b>12/6</b><span>週日・Day 1</span></button>
-<button role="tab" id="tab1" aria-selected="false" aria-controls="p1"><b>12/7</b><span>週一・Day 2</span></button>
+<button role="tab" id="tab0" aria-selected="true" aria-controls="p0"><b>Day 1</b></button>
+<button role="tab" id="tab1" aria-selected="false" aria-controls="p1"><b>Day 2</b></button>
 </div>
 
 <div class="panel" id="p0" role="tabpanel" aria-labelledby="tab0">
@@ -206,10 +205,10 @@ footer{text-align:center;margin-top:32px;font-size:14px}
 <div class="card">
 <p class="prog" data-prog="todo"></p>
 <ul class="ck" data-list="todo">
-<li><label><input type="checkbox"><span>討論 12/6 晚餐要吃什麼</span></label></li>
+<li><label><input type="checkbox"><span>討論 Day 1 晚餐要吃什麼</span></label></li>
 <li><label><input type="checkbox"><span>確認千燈祭點燈時間</span></label></li>
 <li><label><input type="checkbox"><span>確認 Ubike／Go share 的 App 都能用</span></label></li>
-<li><label><input type="checkbox"><span>確認 12/7 16:00 的回程車票</span></label></li>
+<li><label><input type="checkbox"><span>確認 Day 2 16:00 的回程車票</span></label></li>
 </ul>
 </div>
 </section>
@@ -219,8 +218,8 @@ footer{text-align:center;margin-top:32px;font-size:14px}
 <div class="card stay">
 <h3>南兜漫旅</h3>
 <div class="row"><b>中西區淺草里正興街11號</b></div>
-<div class="row"><span>12/6 13:30</span><b>Check in・先寄放行李</b></div>
-<div class="row"><span>12/7 11:00</span><b>Check out</b></div>
+<div class="row"><span>Day 1 13:30</span><b>Check in・先寄放行李</b></div>
+<div class="row"><span>Day 2 11:00</span><b>Check out</b></div>
 </div>
 </section>
 
@@ -265,12 +264,6 @@ tabs.forEach(function(t,i){t.addEventListener('click',function(){
 tabs.forEach(function(x,j){x.setAttribute('aria-selected',j===i);panels[j].hidden=j!==i;});
 var p=panels[i];p.style.animation='none';void p.offsetWidth;p.style.animation='';
 });});
-var target=new Date('2026-12-06T11:35:00+08:00'),cd=document.getElementById('cd');
-function tick(){var d=target-Date.now();
-if(d<=0){cd.innerHTML='<div style="width:auto;padding:2px 20px"><b style="font-size:20px">旅程進行中！</b></div>';return;}
-var D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4),S=Math.floor(d%6e4/1e3);
-cd.innerHTML='<div><b>'+D+'</b><span>天</span></div><div><b>'+H+'</b><span>時</span></div><div><b>'+M+'</b><span>分</span></div><div><b>'+S+'</b><span>秒</span></div>';}
-tick();setInterval(tick,1000);
 document.querySelectorAll('[data-list]').forEach(function(ul){
 var k='tn26:'+ul.dataset.list,boxes=ul.querySelectorAll('input'),pr=document.querySelector('[data-prog='+ul.dataset.list+']'),saved=[];
 try{saved=JSON.parse(localStorage.getItem(k)||'[]');}catch(e){}
